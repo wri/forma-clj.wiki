@@ -34,7 +34,7 @@ This section describes how to process raw files into our datastore. Currently, t
 
 Right now, it's a simple command to go and process all MODIS HDF files at some given path on S3 into our datastore. Try this:
 
-    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.preprocess modis s3n://modisdata/MOD13A3/*/ s3n://redddata/ :IDN
+    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.preprocess modis s3n://modisdata/MOD13A3/*/ s3n://pailbucket/rawstore/ :IDN
 
 The final arguments, slapped onto the end, can be country codes or tiles, formatted as `[8 6]`. The system will find the union, and ONLY process files inside the supplied directory template that match these tiles. In the example above, `MOD13A3/*/` refers to a directory structure of `<dataset>/<date>/`. We pull from all dates, here. We'll do some more work on allowing this to happen more dynamically.
 
@@ -44,7 +44,7 @@ This isn't totally up to speed, now, since I haven't handled the case of grabbin
 
 To process data into the datastore, do this:
 
-    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.preprocess rain s3n://modisdata/PRECL/ s3n://redddata/ :IDN
+    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.preprocess rain s3n://modisdata/PRECL/ s3n://pailbucket/rawstore/ :IDN
 
 Same deal with with MODIS. Need to adjust this for better handling of file selection, so we don't have to grab all of these (or type in the exact filename).
 
@@ -61,8 +61,8 @@ This loads EVERYTHING from the NDVI and PRECL datastores. We depend on a functio
 
 To process ALL monthly and daily fires data into the redd bucket:
 
-    $ hadoop jar forma-standalone.jar forma.source.fire "monthly" "s3n://modisfiles/MonthlyFires/" "s3n://redddata/"
-    $ hadoop jar forma-standalone.jar forma.source.fire "daily" "s3n://modisfiles/DailyFires/" "s3n://redddata/"
+    $ hadoop jar forma-standalone.jar forma.source.fire "monthly" "s3n://modisfiles/MonthlyFires/" "s3n://pailbucket/rawstore/"
+    $ hadoop jar forma-standalone.jar forma.source.fire "daily" "s3n://modisfiles/DailyFires/" "s3n://pailbucket/rawstore/"
 
 The months business only needed to happen the first time, really. The days are the files that need to get continually updated... This is a bad model, as we can't append onto our datastore. Really, we need to use something like Pail, to give ourselves safe updates.
 
@@ -102,3 +102,12 @@ It's really important to have that trailing slash on the output path!
 That path to VCF and country is simply not going to work for us now. We need to write code that generates a template path to pull only the proper tiles. Or, we need to get our `dfs-datastores` integration working really well.
 
 The final step would be concatenating all of the files at the final directories into one file, then appending a CSV header onto each one. That's being discussed in [this cascading thread](http://groups.google.com/group/cascading-user/browse_thread/thread/b91f0cbdbaae50ff?hl=en).
+
+## Running Forma with Dan -- the New Way
+
+Tonight, we're going to run the following commands, prefixed with `hadoop jar /home/sritchie/forma.jar`:
+
+    forma.hadoop.jobs.preprocess.PreprocessModis "s3n://modisfiles/MOD13A2/" "s3n://pailbucket/rawstore/" "*" :IDN :MYS
+    forma.hadoop.jobs.timeseries.DynamicTimeseries "s3n://pailbucket/rawstore/" "s3n://pailbucket/timeseries/" "1000" "16"
+    forma.hadoop.jobs.scatter.RunForma "s3n://pailbucket/rawstore/" "s3n://pailbucket/timeseries/" "s3n://formares/unbucked/" ":1000-16" ":IDN" ":MYS"
+    forma.hadoop.jobs.scatter.BucketForma "s3n://formares/unbucked/" "s3n://formares/bucked/"
