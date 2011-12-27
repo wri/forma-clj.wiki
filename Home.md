@@ -1,29 +1,12 @@
 Welcome to the forma-clj wiki!
 
-Installation
-============
+# Installation
 
-Cake and Clojure
----------------------
+## Cake and Clojure
 
-The first thing you'll need to run forma-hadoop is [cake](https://github.com/ninjudd/cake), a self-styled "tasty build tool for Clojure". Follow the instructions at the github page to get started.
+The first thing you'll need to run forma-clj is [cake](https://github.com/ninjudd/cake), a self-styled "tasty build tool for Clojure". Follow the instructions at the github page to get started.
 
-GDAL Java bindings
-------------------
-
-The attached bindings were built for GDAL 1.8.0; specifically, the Macports hdf4 universal variant. To install GDAL properly, download the [MacPorts](http://www.macports.org/install.php) DMG for Snow Leopard, and install away.
-
-once this is done, run the following commands at the terminal::
-
-    $ sudo port -v selfupdate
-    $ sudo port install gdal +hdf4 +universal.
-	
-This will install GDAL 1.8.0 into /opt/local. It won't disturb any
-other version of gdal; we just need it to be in this particular
-directory because the native java bindings will be looking there.
-
-Emacs 
------
+## Emacs
 
 To get started on OS X, as I believe we all are, go ahead and [download emacs](http://emacsformacosx.com/). Before opening it up, delete `~/.emacs` and `~/.emacs.d/`, then run
 
@@ -51,28 +34,28 @@ Once that's done, open up emacs, and run `M-x package-list-packages`. (The whizb
 *  yaml-mode         0.0.5       installed  Major mode for editing YAML files
 *  yasnippet-bundle  0.6.1       installed  Yet another snippet extension (Auto compiled bundle)
 
-TextMate Support for Clojure (for Emacs wimps)
-----------------------------
+
+## TextMate Support for Clojure (for Emacs wimps)
 
 Check out a great setup for Textmate and Clojure [here](https://github.com/swannodette/textmate-clojure). It makes excellent use of cake.
 
 (Also, go into Preferences, Advanced, Shell Variables, and set TM_SOFT_TABS to YES. This will keep us using spaces, not tabs.)
 
 
-Getting Started
-===============
+## Getting Started
 
 I recommend trying out [labrepl](git://github.com/relevance/labrepl.git). To get this done, make sure to remove the "autodoc" line from the dev dependencies!
 
 Some other stuff on how to actually use this damned project, tips on Clojure development.
 
-REPL and Visor
---------------
+
+## REPL and Visor
 
 [Visor](http://visor.binaryage.com/) is totally awesome. Download it!
 
-More Notes
-----------
+
+## More Notes
+
 
 Okay, guys, really cool stuff here. I've been looking at some of the backtype stuff, and they're doing some really interesting work with their data serialization.
 
