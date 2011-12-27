@@ -65,3 +65,17 @@ To access forma-clj's tests using the clojure-mode on Marmalade, you'll need to 
 ```
 
 Hit `C-x C-e` at the end of each form to eval, then jump back to a clojure file in `forma-clj`. `C-c t` should now jump you into tests with no problems. (I use `C-x b <return>` to jump back to the original source file.)
+
+## Generating Documentation
+
+### API Docs
+
+If you don't have it already, install the [codox](https://github.com/weavejester/codox) plugin:
+
+    lein plugin install codox 0.3.1
+
+And run
+
+    lein doc
+
+To generate docs into `./docs`.
