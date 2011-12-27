@@ -66,6 +66,15 @@ To access forma-clj's tests using the clojure-mode on Marmalade, you'll need to 
 
 Hit `C-x C-e` at the end of each form to eval, then jump back to a clojure file in `forma-clj`. `C-c t` should now jump you into tests with no problems. (I use `C-x b <return>` to jump back to the original source file.)
 
+## Local AWS Config
+
+To access buckets, etc locally, add the following to your `.bash_profile`:
+
+```bash
+export AWS_KEY="<your-aws-key>"
+export AWS_SECRET="<your-aws-secret>"
+```
+
 ## Generating Documentation
 
 ### API Docs
