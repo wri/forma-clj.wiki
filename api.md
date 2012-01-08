@@ -33,13 +33,13 @@ restrictions
 
 keywords
 --------
-* countries
-* provinces
-* subprovinces
-* cleared - true + date detected or false
-    * date  - return date above threshold for first time (default: 50, others using threshold field)
-* confidence - confidence as of now
-    * date - confidence as of a certain date
+* /countries
+* /provinces
+* /subprovinces
+* /cleared
+* /dates
+* /previous
+* /confidence
 * /latest most recent
 * /all 
 * /lat/lon
@@ -47,6 +47,13 @@ keywords
 * /when
 * /iso
 * /gadm
+* /rank
+
+additional fields
+-----------------
+* ?date
+* ?startdate
+* ?enddate
 
 Countries
 -----------
@@ -145,8 +152,8 @@ GADM
 **Get list of subprovince codes and names**  
 `/gadm/subprovinces`  
 
-**Get list of suprovince codes/names for a country**  
-`/gadm/{iso}/suprovinces`  
+**Get list of subprovince codes/names for a country**  
+`/gadm/{iso}/subprovinces`  
 
 **Get list of subprovince codes/names for a province**  
 `/gadm/provinces/{province id}/subprovinces`  
