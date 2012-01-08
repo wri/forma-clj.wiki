@@ -127,26 +127,26 @@ GADM
 `/provinces/{gadm id}/etc.`  
 `/subprovinces/{gadm id}/etc.`  
 
-**Get list of gadm options, explaining the following**
-/gadm
+**Get list of gadm options, explaining the following**  
+`/gadm`  
 
-**Get list of iso codes and names**
-/gadm/iso
+**Get list of iso codes and names**  
+`/gadm/iso`  
 
-**Get list of province codes and names**
-/gadm/provinces
+**Get list of province codes and names**  
+`/gadm/provinces` 
 
-**Get list of province codes and names for a country**
-/gadm/{iso}/provinces
+**Get list of province codes and names for a country**  
+`/gadm/{iso}/provinces`  
 
-**Get list of subprovince codes and names**
-/gadm/subprovinces
+**Get list of subprovince codes and names**  
+`/gadm/subprovinces`  
 
-**Get list of suprovince codes/names for a country**
-/gadm/{iso}/suprovinces
+**Get list of suprovince codes/names for a country**  
+`/gadm/{iso}/suprovinces`  
 
-**Get list of subprovince codes/names for a province**
-/gadm/provinces/{province id}/subprovinces
+**Get list of subprovince codes/names for a province**  
+`/gadm/provinces/{province id}/subprovinces`  
 
 Pixels
 ------
