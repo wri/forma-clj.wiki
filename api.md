@@ -54,6 +54,7 @@ additional fields
 * ?date
 * ?startdate
 * ?enddate
+* ?ll
 
 Countries
 -----------
