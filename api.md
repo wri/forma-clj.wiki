@@ -117,9 +117,9 @@ Provinces
 
 GADM
 ----
-**Do everything as above (e.g. dates, months, years, etc.) but use provinces and GADM ids**
-/provinces/{gadm id}
-/subprovinces/{gadm id}
+**Do everything as above (e.g. dates, months, years, etc.) but use provinces and GADM ids**  
+`/provinces/{gadm id}`  
+`/subprovinces/{gadm id}`  
 
 Pixels
 ------
