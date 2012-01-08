@@ -42,6 +42,8 @@ pixel queries
 * /lat/lon
 * /date
 * /when
+* /iso
+* /gadm
 
 Countries
 -----------
@@ -125,6 +127,27 @@ GADM
 `/provinces/{gadm id}/etc.`  
 `/subprovinces/{gadm id}/etc.`  
 
+**Get list of gadm options, explaining the following**
+/gadm
+
+**Get list of iso codes and names**
+/gadm/iso
+
+**Get list of province codes and names**
+/gadm/provinces
+
+**Get list of province codes and names for a country**
+/gadm/{iso}/provinces
+
+**Get list of subprovince codes and names**
+/gadm/subprovinces
+
+**Get list of suprovince codes/names for a country**
+/gadm/{iso}/suprovinces
+
+**Get list of subprovince codes/names for a province**
+/gadm/provinces/{province id}/subprovinces
+
 Pixels
 ------
 
@@ -149,6 +172,7 @@ Pixels
 `/cleared/prob/all?ll={lat},{lon}`  
 
 
+
 **We could also tweak these queries to change the confidence level (default is 50%)**
   
   
@@ -162,25 +186,11 @@ Pixels
 
 
 
-# what resources do we have?
-# use nouns
-/IDN/pixels/
-/pixels/
-/forma/defor/
-
 # default no clouds
 
 
 
 
-/GADM/ # return list of gadm
-/GADM/{ISO} # return list of GADM codes for IDN
-
-
-
-/cleared/date/{lat}/{lon} # return date above threshold (default 50); else false
-/cleared/date/?ll={lat},{lon}
-/cleared/date/?ll={lat},{lon}&threshold=50
 
 
 # aggregate by country
@@ -192,55 +202,6 @@ Pixels
 
 
 
-
-
-/countries/last/year
-/countries/last/month
-/countries/last/year/5
-/countries/last/month/50
-
-/countries?ranked={10}
-/countries?ranked=-1 # all
-/countries?ranked=all
-
-/countries/ranked/
-
-# aggregates for all provinces
-/provinces?top={10}
-
-# aggregates for all subprovinces
-/subprovinces
-
-/countries/10
-
-
-# aggregate by country and year or month
-# should this be year:val or years, vals?
-/{ISO}/years # return by year, date range
-/{ISO}/months # return by month 
-
-
-
-
-
-
-
-/cleared/prob/lat/lon?date= # return prob, date
-/cleared/probs/lat/lon/minprob # return date above 50; else false
-
-/prob/lat/lon/ # return defor prob ts; if not forest return error
-/pr/
-
-/IDN/?startDate=2000-1-1&endDate=2001-1-1
-/IDN/years/?startDate=2000-1-1&endDate=2001-1-1
-/IDN/months/?startDate=2000-1-1&endDate=2001-1-1
-
-
-/IDN/?tres=16 # aggregate 16-day data
-/IDN/?tres=months # aggregate to months
-
-
-/IDN/?res=1000 # aggregate 1000m
 
 # simple things should be simple
 # complex things should be possible
