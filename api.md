@@ -178,8 +178,8 @@ Pixels
 
 **get confidence/probability for all periods**  
 **return full ts, date start/stop, tres, sres**  
-`/cleared/prob/all/{lat}/{lon}`  
-`/cleared/prob/all?ll={lat},{lon}`  
+`/cleared/confidence/all/{lat}/{lon}`  
+`/cleared/confidence/all?ll={lat},{lon}`  
 
 
 
