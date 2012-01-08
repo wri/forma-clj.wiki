@@ -81,25 +81,25 @@ Countries
 
 Specific countries
 ------------------
-**country aggregate by year**
+**country aggregate by year**  
 /{iso}/years  
 
-**country aggregate by months**
+**country aggregate by months**  
 /{iso}/months  
 
-**country aggregate for all periods**
+**country aggregate for all periods**  
 /{iso}/all  
 
-**country aggregate for latest period**
+**country aggregate for latest period**  
 /{iso}/latest  
 
-**country aggregate for specific date**
+**country aggregate for specific date**  
 /{iso}/dates?startdate=2010-1-1&enddate=2010-1-1  
 
-**country aggregate for range of dates**
+**country aggregate for range of dates**  
 /{iso}/dates?startdate=2010-1-1&enddate=2011-1-1  
 
-**country aggregate starting with a date and ending now**
+**country aggregate starting with a date and ending now**  
 /{iso}/dates?stardate=2010-1-1  
 
 Provinces
