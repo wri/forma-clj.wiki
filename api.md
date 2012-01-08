@@ -31,8 +31,11 @@ restrictions
 * ranking by probability threshold
 * ranking to top N
 
-pixel queries
--------------
+keywords
+--------
+* countries
+* provinces
+* subprovinces
 * cleared - true + date detected or false
     * date  - return date above threshold for first time (default: 50, others using threshold field)
 * confidence - confidence as of now
