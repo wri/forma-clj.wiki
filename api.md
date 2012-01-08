@@ -46,97 +46,97 @@ pixel queries
 Countries
 -----------
 **defor aggregates for all countries, most recent period**  
-/countries  
-/countries/latest  
-/countries?date=latest  
+`/countries`  
+`/countries/latest`  
+`/countries?date=latest`  
 
 **defor aggregates for all countries, summing last six months**  
-/countries/previous/months/6  
-/countries?months=6  
+`/countries/previous/months/6`  
+`/countries?months=6`  
 
 **defor aggregates for all countries, summing last three years**  
-/countries/previous/years/3  
-/countries?years=3  
+`/countries/previous/years/3`  
+`/countries?years=3`  
 
 **defor aggregate, ranked for all countries**  
-/countries/latest/ranked/  
-/countries?date=latest&ranked=true  
+`/countries/latest/ranked/`  
+`/countries?date=latest&ranked=true`  
 
 **defor aggregate, ranked for top 10 countries**  
-/countries/latest/ranked/10  
-/countries?date=latest&ranked=10  
+`/countries/latest/ranked/10`  
+`/countries?date=latest&ranked=10`  
 
 **defor aggregate, summed over specific date range**  
-/countries/rank/10?startdate=2010-1-1&enddate=2011-1-1  
+`/countries/rank/10?startdate=2010-1-1&enddate=2011-1-1`  
 
 **defor aggregate, summing starting at specific date**  
-/countries/rank/10?startdate=2010-1-1  
+`/countries/rank/10?startdate=2010-1-1`  
 
 **defor aggregate timeseries, by country**  
-/countries/dates/all  
-/countries?dates=all
+`/countries/dates/all`  
+`/countries?dates=a`ll
 
 **defor aggregate timeseries, by country for a range**  
-/countries/dates?=startdate=2010-1-1&enddate=2011-1-1  
+`/countries/dates?=startdate=2010-1-1&enddate=2011-1-1`  
 
 Specific countries
 ------------------
 **country aggregate by year**  
-/{iso}/years  
+`/{iso}/years`  
 
 **country aggregate by months**  
-/{iso}/months  
+`/{iso}/months`  
 
 **country aggregate for all periods**  
-/{iso}/all  
+`/{iso}/all`  
 
 **country aggregate for latest period**  
-/{iso}/latest  
+`/{iso}/latest`  
 
 **country aggregate for specific date**  
-/{iso}/dates?startdate=2010-1-1&enddate=2010-1-1  
+`/{iso}/dates?startdate=2010-1-1&enddate=2010-1-1`  
 
 **country aggregate for range of dates**  
-/{iso}/dates?startdate=2010-1-1&enddate=2011-1-1  
+`/{iso}/dates?startdate=2010-1-1&enddate=2011-1-1`  
 
 **country aggregate starting with a date and ending now**  
-/{iso}/dates?stardate=2010-1-1  
+`/{iso}/dates?stardate=2010-1-1`  
 
 Provinces
 ---------
 **for provinces/subprovinces, we'll want to start from a specific country**  
 **then it's the same as for countries**  
-/{iso}/provinces    
-/{iso}/provinces/latest/rank/10?startdate=2010-1-1  
+`/{iso}/provinces`
+`/{iso}/provinces/latest/rank/10?startdate=2010-1-1`  
 
 **defor aggregate timeseries, by province for a date range**  
-/{iso}/provinces/dates?=startdate=2010-1-1&enddate=2011-1-1    
+`/{iso}/provinces/dates?=startdate=2010-1-1&enddate=2011-1-1`  
 
 **defor aggregate for provinces, summed over specific date range**  
-/{iso}/provinces/rank/10?startdate=2010-1-1&enddate=2011-1-1    
+`/{iso}/provinces/rank/10?startdate=2010-1-1&enddate=2011-1-1`  
 
 Pixels
 ------
 
 **get most recent detections everywhere**  
 **returns lat,lon of detections**  
-/cleared/latest    
+`/cleared/latest`  
 
 **get defor true/false for a specific latlon**  
 **returns true/false/nodata**  
-/cleared/{lat}/{lon}    
+`/cleared/{lat}/{lon}`  
 
 **get defor date detected; returns false if not cleared; returns nodata if no record**  
-/cleared/when/{lat}/{lon}  
+`/cleared/when/{lat}/{lon}`  
 
 **get confidence/probability cleared as of now**  
-/cleared/confidence/{lat}/{lon}    
-/cleared/confidence?ll={lat},{lon}  
+`/cleared/confidence/{lat}/{lon}`  
+`/cleared/confidence?ll={lat},{lon}`  
 
 **get confidence/probability for all periods**  
 **return full ts, date start/stop, tres, sres**  
-/cleared/prob/all/{lat}/{lon}  
-/cleared/prob/all?ll={lat},{lon}  
+`/cleared/prob/all/{lat}/{lon}`  
+`/cleared/prob/all?ll={lat},{lon}`  
 
 
 **We could also tweak these queries to change the confidence level (default is 50%)**
