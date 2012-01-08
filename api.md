@@ -115,6 +115,12 @@ Provinces
 **defor aggregate for provinces, summed over specific date range**  
 `/{iso}/provinces/rank/10?startdate=2010-1-1&enddate=2011-1-1`  
 
+GADM
+----
+**Do everything as above (e.g. dates, months, years, etc.) but use provinces and GADM ids**
+/provinces/{gadm id}
+/subprovinces/{gadm id}
+
 Pixels
 ------
 
