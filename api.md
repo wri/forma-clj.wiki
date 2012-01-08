@@ -107,7 +107,7 @@ Provinces
 **for provinces/subprovinces, we'll want to start from a specific country**  
 **then it's the same as for countries**  
 
-**all provinces for a country**
+**all provinces for a country**  
 `/{iso}/provinces`  
 
 **worst-10 provinces for a country, summed starting 2010-1-1**  
