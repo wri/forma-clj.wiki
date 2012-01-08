@@ -74,7 +74,7 @@ Countries
 
 **defor aggregate timeseries, by country**  
 `/countries/dates/all`  
-`/countries?dates=a`ll
+`/countries?dates=all`  
 
 **defor aggregate timeseries, by country for a range**  
 `/countries/dates?=startdate=2010-1-1&enddate=2011-1-1`  
@@ -106,7 +106,11 @@ Provinces
 ---------
 **for provinces/subprovinces, we'll want to start from a specific country**  
 **then it's the same as for countries**  
-`/{iso}/provinces`
+
+**all provinces for a country**
+`/{iso}/provinces`  
+
+**worst-10 provinces for a country, summed starting 2010-1-1**  
 `/{iso}/provinces/latest/rank/10?startdate=2010-1-1`  
 
 **defor aggregate timeseries, by province for a date range**  
