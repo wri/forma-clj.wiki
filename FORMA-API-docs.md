@@ -1,6 +1,3 @@
-API docs
-========
-
 formats
 --------
 * .csv
