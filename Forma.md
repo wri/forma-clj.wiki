@@ -12,7 +12,7 @@ Once the cluster successfully loads, head to the AWS console, get the DNS name f
 
 Next step is actually getting the project jar up onto the cluster. In the root directory of `forma-clj`, run
 
-    $ cake clean; cake deps; cake uberjar
+    $ lein clean, deps, uberjar
 
 This will create a file called something like `forma-0.2.0-SNAPSHOT-standalone.jar`. Once this has finished, run (with the proper path and DNS address, of course):
 
