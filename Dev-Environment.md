@@ -66,6 +66,10 @@ To access forma-clj's tests using the clojure-mode on Marmalade, you'll need to 
 
 Hit `C-x C-e` at the end of each form to eval, then jump back to a clojure file in `forma-clj`. `C-c t` should now jump you into tests with no problems. (I use `C-x b <return>` to jump back to the original source file.)
 
+## Thrift
+
+As of April 2012, we're using thrift 0.8. Use the appropriate installation/compiling [instructions](http://thrift.apache.org/docs/install/) for your platform. If you run into an issue with ruby rspec/rake, add  `--without-ruby` to the `./configure` command. Then run `make`, and `sudo make install`.
+
 ## Local AWS Config
 
 To access buckets, etc locally, add the following to your `.bash_profile`:
