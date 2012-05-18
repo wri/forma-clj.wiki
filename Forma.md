@@ -38,7 +38,7 @@ Right now, it's a simple command to go and process all MODIS HDF files at some g
 
 The final arguments, slapped onto the end, can be country codes or tiles, formatted as `"[8 6]"`. The system will find the union, and ONLY process files inside the supplied directory template that match these tiles.
 
-N.B. You must include the trailing slash on the input path!
+N.B. Don't forget to include the trailing slash on the input path! Also, if you change something in the code, you must regenerate the uberjar file again for the changes to take effect.
 
 ## PRECL Preprocessing ##
 
