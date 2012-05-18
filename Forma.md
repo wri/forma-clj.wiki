@@ -34,9 +34,11 @@ This section describes how to process raw files into our datastore. Currently, t
 
 Right now, it's a simple command to go and process all MODIS HDF files at some given path on S3 into our datastore. For january of 2011, for example:
 
-    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.preprocess.PreprocessModis "s3n://modisfiles/MOD13A2/" "s3n://pailbucket/rawstore/" "2011-01-01" :IDN :MYS
+    $ hadoop jar forma-standalone.jar forma.hadoop.jobs.modis "s3n://modisfiles/MOD13A2/" "s3n://pailbucket/rawstore/" "2011-01-01" :IDN :MYS
 
 The final arguments, slapped onto the end, can be country codes or tiles, formatted as `"[8 6]"`. The system will find the union, and ONLY process files inside the supplied directory template that match these tiles.
+
+N.B. You must include the trailing slash on the input path!
 
 ## PRECL Preprocessing ##
 
