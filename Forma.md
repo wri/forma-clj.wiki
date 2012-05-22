@@ -1,6 +1,6 @@
 # How to run FORMA #
 
-This stuff applies as forma-clj 0.2.0 on the master branch.
+This stuff applies as of forma-clj 0.2.0 on the develop branch.
 
 ## Booting the Cluster ##
 
@@ -35,6 +35,8 @@ This section describes how to process raw files into our datastore. Currently, t
 Right now, it's a simple command to go and process all MODIS HDF files at some given path on S3 into our datastore. For january of 2011, for example:
 
     $ hadoop jar forma-standalone.jar forma.hadoop.jobs.modis "s3n://modisfiles/MOD13A2/" "s3n://pailbucket/rawstore/" "2011-01-01" :IDN :MYS
+
+You can also provide a list of dates to match, like "{2000,2001,2002}*", which processess three years of data. "{20}*" will process data with dates starting with 20. This syntax is useful because the input file paths are serialized into the jobconf, and if there are too many paths you run out of space in the jobconf. Run a few years at a time and you'll be fine.
 
 The final arguments, slapped onto the end, can be country codes or tiles, formatted as `"[8 6]"`. The system will find the union, and ONLY process files inside the supplied directory template that match these tiles.
 
