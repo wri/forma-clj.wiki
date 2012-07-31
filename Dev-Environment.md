@@ -4,7 +4,7 @@ Forma-clj requires a few tools to get started.
 
 [Leiningen](https://github.com/technomancy/leiningen) is the standard build tool for Clojure. Install instructions:
 
-1. Download the Leiningen script. [lein 2 preview](https://raw.github.com/technomancy/leiningen/preview/bin/lein) or [lein 1](https://raw.github.com/technomancy/leiningen/stable/bin/lein)
+1. Download the [lein 2 preview](https://raw.github.com/technomancy/leiningen/preview/bin/lein) or [lein 1 stable](https://raw.github.com/technomancy/leiningen/stable/bin/lein) script.
 2. Place it on your path. (I like to use `~/bin`)
 3. Set it to be executable. (`chmod 755 ~/bin/lein`)
 
