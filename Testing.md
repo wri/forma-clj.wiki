@@ -5,7 +5,7 @@ The very basic `run-tests.sh` script in `dev/` is for you. Assuming you've got t
 ```shell
 ./dev/run-tests.sh
 ```
-[This script](https://github.com/reddmetrics/forma-clj/blob/develop/dev/run-tests.sh) will start up an EMR cluster, and within 10 minutes or so you'll be able to log in and check the status of the tests. Be sure to shut it down when you're done!
+[This script](https://github.com/reddmetrics/forma-clj/blob/develop/dev/run-tests.sh) will start up an EMR cluster, and within 10 minutes or so you'll be able to log in and check the status of the tests. Be sure to shut it down when you're done!
 
 Keep in mind that this script is really barebones. It doesn't check whether there's already a running cluster,  nor does it shut anything down. There are no notifications of test completion or failure, and the use of ssh is probably less than L337.
 
