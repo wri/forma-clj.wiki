@@ -3,7 +3,7 @@ At last count (Dec. 18, 2012), there were some 567 tests in the `forma-clj` proj
 The very basic `run-tests.sh` script in `dev/` is for you. Assuming you've got the elastic-mapreduce CLI properly installed, you should be able to run it with a mere 
 
 ```shell
-sh ./dev/run-tests.sh
+./dev/run-tests.sh
 ```
 [This script](https://github.com/reddmetrics/forma-clj/blob/develop/dev/run-tests.sh) will start up an EMR cluster, and within 10 minutes or so you'll be able to log in and check the status of the tests. Be sure to shut it down when you're done!
 
