@@ -2,6 +2,14 @@ We use [JBLAS](http://jblas.org), a fast linear algebra library for Java, for pe
 
 Download [jblas-static-Linux-amd64-1.0.3.jar](https://github.com/downloads/sritchie/forma-clj/jblas-static-Linux-amd64-1.0.3.jar) which contains the JBLAS JAR file with ATLAS statically compiled for Ubuntu amd64.
 
+It's also up on [Clojars here](https://clojars.org/forma/jblas).
+
+On Ubuntu, you'll need to also install FORTRAN stuff:
+
+```bash
+$ sudo apt-get install libgfortran3
+```
+
 Here are the contents of that JAR:
 
 ```bash
