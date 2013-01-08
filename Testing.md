@@ -1,3 +1,11 @@
+# Local
+
+For local testing, make sure you have JBLAS and GDAL configured appropriately. [setup.sh](https://github.com/reddmetrics/forma-clj/blob/develop/dev/setup.sh) makes it easy if you're running Linux.
+
+Once that's working, run `lein midje` from the project directory, then kick back for a few minutes.
+
+# Cluster
+
 At last count (Dec. 18, 2012), there were some 567 tests in the `forma-clj` project. Great! Now we just need to run them all periodically. You could do this locally using the command `lein midje`, but if you've ever had trouble getting the GDAL or JBLAS bindings working correctly, you may want instead to run this on a tiny cluster instead.
 
 The very basic `run-tests.sh` script in `dev/` is for you. Assuming you've got the elastic-mapreduce CLI properly installed, you should be able to run it with a mere 
