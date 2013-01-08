@@ -1,4 +1,4 @@
-# Local
+# Local testing
 
 For local testing, make sure you have JBLAS and GDAL configured appropriately. [setup.sh](https://github.com/reddmetrics/forma-clj/blob/develop/dev/setup.sh) makes it easy if you're running Linux.
 
