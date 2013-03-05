@@ -2,7 +2,7 @@ At last count (Dec. 18, 2012), there were some 567 tests in the `forma-clj` proj
 
 # Local testing
 
-For local testing, make sure you have JBLAS and GDAL configured appropriately. Run [`setup.sh`](https://github.com/reddmetrics/forma-clj/blob/develop/dev/setup.sh) if you're using Ubuntu. Once that's done, run `lein midje` from the project directory, then kick back for a few minutes while the tests fly by.
+For local testing, make sure you have JBLAS and GDAL configured appropriately, and midje-cascalog installed. Run [`setup.sh`](https://github.com/reddmetrics/forma-clj/blob/develop/dev/setup.sh) if you're using Ubuntu. Once that's done, run `lein midje` from the project directory, then kick back for a few minutes while the tests fly by.
 
 # Cluster
 
