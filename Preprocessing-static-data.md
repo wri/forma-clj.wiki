@@ -56,7 +56,7 @@ s3cmd put $fname.gz s3://forma_test/data/gadm2/
 ```shell
 dataset="gadm2"
 suffix="_lines.txt"
-fname="$dataset$suffix.gz" # e.g. gadm2_lines.txt.gz
+fname="$dataset$suffix" # e.g. gadm2_lines.txt
 
 # dl and decompress lines
 cd /mnt/; s3cmd get s3://forma_test/data/$dataset/$fname.gz
