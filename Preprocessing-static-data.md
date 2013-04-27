@@ -19,7 +19,7 @@ sudo apt-get install unzip
 sudo chown ubuntu /mnt
 ```
 
-### Convert image to ascii grid and add line numbers on a single instance
+### On a single instance, convert image to ascii grid and add line numbers
 
 Make sure you have plenty of storage available - at least 20 gb.
 
@@ -51,7 +51,9 @@ gzip $fname
 s3cmd put $fname.gz s3://forma_test/data/gadm2/
 ```
 
-### Process lines into pail 
+### On a cluster, process lines into datachunks and add to pail
+
+This takes an hour or so with 5 high-memory instances
 
 ```shell
 dataset="gadm2"
@@ -65,4 +67,7 @@ gunzip $fname.gz
 # preprocess into pail
 hadoop fs -copyFromLocal $fname /
 hadoop jar ~/forma-clj/target/forma-0.2.0-SNAPSHOT-standalone.jar forma.hadoop.jobs.preprocess.PreprocessStatic $dataset /$fname s3n://pailbucket/all-static 500 :all
+
+# explode datachunks into individual pixels
+hadoop jar ~/forma-clj/target/forma-0.2.0-SNAPSHOT-standalone.jar forma.hadoop.jobs.preprocess.ExplodeStatic $dataset 500 s3n://pailbucket/all-static "s3n://pailbucket/all-static-seq/$dataset"
 ```
