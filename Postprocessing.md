@@ -3,7 +3,7 @@ Notes on postprocessing
 
 #### FORMA extent
 
-The FORMA data cover the humid tropics, but not quite everything. We follow the extent definitions of (Hansen et al. 2008), removing coastal east Africa and Ethiopia. This command will generate the [forma_extent](https://wri-01.cartodb.com/tables/forma_extent/) table used on the GFW site.
+The FORMA data cover the humid tropics, but not quite everything. We follow the extent definitions of (Hansen et al. 2008), removing coastal SE Africa and Ethiopia. This command will generate the [forma_extent](https://wri-01.cartodb.com/tables/forma_extent/) table used on the GFW site.
 
 ```sql
 SELECT ST_UNION(the_geom) the_geom
