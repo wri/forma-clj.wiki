@@ -121,10 +121,13 @@ $ startdate="2005-12-19"  # beginning of time for our purposes
 
 $ # prep data for data cube queries - drives FORMA vis on GFW site
 $ sh prep_datacube_table.sh $rundate
+```
+Add to cartodb:
+http://forvizz.s3.amazonaws.com/gfw2_forma_latest.zip
 
-$ # add to cartodb:
-$ # http://forvizz.s3.amazonaws.com/gfw2_forma_latest.zip
+Then run this:
 
+```shell
 $ # process table gfw2_forma_latest - builds indexes, optimizes a few things, etc.
 $ python forma_update_queries.py datacube_queries.txt
 ```
@@ -133,13 +136,16 @@ $ python forma_update_queries.py datacube_queries.txt
 
 ```shell
 $ sh prep_download_file.sh $rundate $startdate $enddate
+```
 
-$ # add to cartodb:
-$ # http://forma.s3.amazonaws.com/1.0/forma_all.zip
+Add this to cartodb:
+http://forma.s3.amazonaws.com/1.0/forma_all.zip
 
-# rename table from something like forma_1_0_2005_12_19_2015_02_02
-# to forma_api_new
-# Then run more SQL commands to optimize the table
+Rename table from something like forma_1_0_2005_12_19_2015_02_02 to forma_api_new
+
+Then run more SQL commands to optimize the table:
+
+```shell
 python forma_update_queries.py api_queries.txt
 ```
 
