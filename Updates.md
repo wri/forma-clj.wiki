@@ -155,13 +155,13 @@ Now you’re ready to swap the production tables!
 
 For the visualization:
 
-0. Make gfw2_forma_latest public
+0. Set gfw2_forma_latest privacy to link (only people with link can view)
 1. Rename gfw2_forma -> gfw2_forma_201Y_MM e.g. gfw2_forma_2015_01
 2. Rename gfw2_forma_latest -> gfw2_forma
 
 For the API:
 
-0. make forma_api_new public
+0. set forma_api_new privacy to link (only people with link can view)
 1. Rename forma_api -> forma_api_201Y_MM e.g. forma_api_2015_01
 2. Rename forma_api_new -> forma_api
 
