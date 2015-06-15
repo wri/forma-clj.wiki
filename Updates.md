@@ -106,7 +106,15 @@ Intermediate (checkpoints, in case something breaks halfway through) and final d
 
 `s3://pailbucket/output/run-2015-04-11/`
 
-## postprocessing
+#### Postprocessing after first step
+
+N.B. The first step is "[Preprocessing MODIS data](https://github.com/wri/forma-clj/blob/master/dev/run-updates.sh#L61)". That loads all of the new MODIS data into our Pail for later processing. You don't want to process the same data twice because it will give you longer time series than you expect, and later steps will fail when they notice the inconsistency.
+
+So, all you have to do is move the processed MODIS data from the `MOD13A1` directory in `formastaging` bucket to the same directory in `modisfiles`. The easiest way to do this is via the [AWS S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1). Just select the date directories in `s3://formastaging/MOD13A1/` then do cut/paste into `s3://modisfiles/MOD13A1`, and leave the browser window open until it completes. The copy/paste commands are part of the console UI - you'll see 'em.
+
+You could also use haddop's [distributed copy](https://hadoop.apache.org/docs/r1.2.1/distcp2.html) tool `distcp`, but I never got the paths working quite right. It's a trial/error kinda thing the first time.
+
+## Real postprocessing
 
 Now that you have a lot of data sitting on s3, you need to prep it for use in the GFW API and the GFW website. This means turning a bunch of text data into a table on CartoDB.
 
