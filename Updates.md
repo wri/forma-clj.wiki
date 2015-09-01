@@ -93,7 +93,7 @@ cd forma-clj
 uj # alias for "lein do deps, compile :all, uberjar"
 ```
 
-Get the start and end dates of the MODIS data. You are looking for the dates straddling the end/beginning of the month since the end of the month won't yet have rain data. For example, if when generating the data you see,
+Now you need to get the start and end dates of the MODIS data. You are looking for the dates straddling the end/beginning of the month since the end of the month won't yet have rain data. For example, if when generating the data you see,
 
 ```bash
 Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.03.22
