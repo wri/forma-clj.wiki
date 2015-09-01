@@ -111,8 +111,15 @@ Once you're ready to start processing, set the start and end dates you want to p
 ```
 start="2015-02-18"
 end="2015-03-06"
+today="2015-09-01"
 cd forma-clj
-sh ./dev/run-updates.sh $start $end
+hadoop jar target/uberforma.jar forma.hadoop.jobs.update.RunUpdates $start $end $today
+```
+
+Then run the following to send out emails:
+
+```
+sh ./dev/run-updates.sh $today $end
 ```
 
 Intermediate (checkpoints, in case something breaks halfway through) and final data will show up in an s3 folder like this:
