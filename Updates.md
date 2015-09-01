@@ -93,7 +93,20 @@ cd forma-clj
 uj # alias for "lein do deps, compile :all, uberjar"
 ```
 
-Once you're ready to start processing, set the start and end dates of the MODIS data you want to process, then hit go!
+Get the start and end dates of the MODIS data. You are looking for the dates straddling the end/beginning of the month since the end of the month won't yet have rain data. For example, if when generating the data you see,
+
+```bash
+Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.03.22
+Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.04.07
+Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.04.23
+Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.05.09
+Getting HDF file list for http://e4ftl01.cr.usgs.gov/MOLT/MOD13A1.005/2015.05.25
+```
+
+the dates are 4/23-5/09.
+
+
+Once you're ready to start processing, set the start and end dates you want to process, then hit go!
 
 ```
 start="2015-02-18"
