@@ -21,7 +21,7 @@ These scripts update the rain data (the major constraint), and sync new fires an
 email='your@email.com'
 python ~/forma-updates-rain/src/forma_updates/rain_update.py
 python ~/forma-updates-rain/src/forma_updates/fires_update.py --bucket modisfiles --staging-bucket modisfiles -e $email
-python ~/modis-sync/modis_sync/modis.py —emails $email
+python ~/modis-sync/modis_sync/modis.py --bucket modisfiles --staging-bucket modisfiles —emails $email
 ```
 
 ## Set up a cluster
